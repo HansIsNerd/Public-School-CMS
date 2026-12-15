@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -43,10 +43,10 @@ model SchoolProfile {
   name          String
   shortName     String?
   tagline       String?
-  description   String?     @db.Text
-  history       String?     @db.Text
-  vision        String?     @db.Text
-  mission       String?     @db.Text
+  description   String?
+  history       String?
+  vision        String?
+  mission       String?
   principalName String?
   accreditation String?
   foundedYear   Int?
@@ -72,7 +72,7 @@ model Page {
   id             String        @id @default(cuid())
   slug           String        @unique
   title          String
-  content        String        @db.Text
+  content        String
   seoTitle       String?
   seoDescription String?
   status         PublishStatus @default(DRAFT)
@@ -89,7 +89,7 @@ model Post {
   slug           String        @unique
   title          String
   excerpt        String?
-  content        String        @db.Text
+  content        String
   seoTitle       String?
   seoDescription String?
   status         PublishStatus @default(DRAFT)
@@ -109,7 +109,7 @@ model Event {
   id          String        @id @default(cuid())
   slug        String        @unique
   title       String
-  description String?       @db.Text
+  description String?
   location    String?
   startsAt    DateTime
   endsAt      DateTime?
@@ -125,7 +125,7 @@ model Program {
   id          String        @id @default(cuid())
   slug        String        @unique
   name        String
-  description String?       @db.Text
+  description String?
   sortOrder   Int           @default(0)
   status      PublishStatus @default(DRAFT)
   createdAt   DateTime      @default(now())
@@ -139,7 +139,7 @@ model StaffMember {
   id        String      @id @default(cuid())
   name      String
   position  String
-  bio       String?     @db.Text
+  bio       String?
   sortOrder Int         @default(0)
   isActive  Boolean     @default(true)
   photoId   String?
@@ -154,7 +154,7 @@ model StaffMember {
 model Facility {
   id          String      @id @default(cuid())
   name        String
-  description String?     @db.Text
+  description String?
   sortOrder   Int         @default(0)
   imageId     String?
   image       MediaAsset? @relation(fields: [imageId], references: [id], onDelete: SetNull)
@@ -168,7 +168,7 @@ model Facility {
 model Achievement {
   id          String      @id @default(cuid())
   title       String
-  description String?     @db.Text
+  description String?
   year        Int
   level       String?
   imageId     String?
@@ -222,7 +222,7 @@ model ContactMessage {
   email     String
   phone     String?
   subject   String
-  message   String   @db.Text
+  message   String
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 

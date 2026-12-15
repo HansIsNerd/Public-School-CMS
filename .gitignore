@@ -8,3 +8,5 @@ next-env.d.ts
 .env.*.local
 .DS_Store
 npm-debug.log*
+prisma/*.db
+prisma/*.db-journal

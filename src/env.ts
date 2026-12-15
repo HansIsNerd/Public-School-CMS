@@ -8,9 +8,9 @@ const schema = z.object({
   APP_URL: z.preprocess(emptyToUndefined, z.string().url().default("http://localhost:3000")),
   DATABASE_URL: z
     .string()
-    .url()
-    .refine((v) => v.startsWith("postgresql://") || v.startsWith("postgres://"), {
-      message: "Must be a PostgreSQL connection string",
+    .min(1)
+    .refine((v) => v.startsWith("file:"), {
+      message: "Must be a SQLite connection string (e.g. file:./dev.db)",
     }),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
   S3_ENDPOINT: z.preprocess(emptyToUndefined, z.string().url().optional()),
